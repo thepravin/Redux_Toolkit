@@ -4,7 +4,7 @@ const burgerActions=require("./features/burger/burgerSlice").burgerActions;
 
 console.log('Initital State : ',store.getState());
 const unsubscribe =  store.subscribe(()=>{
-    console.log('Update state : ',store.getState());
+    // console.log('Update state : ',store.getState());
 })
 
 store.dispatch(pizzaActions.pizza_order())
