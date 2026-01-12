@@ -12,7 +12,12 @@ const burgerSlice=createSlice({
             state.burgerBuns--;
         }
     },
- 
+    extraReducers:(builder)=>{ // allows your slice to respond to action types defined outside of that specific slice.
+        // .addCase(action,fun)
+        builder.addCase(pizzaActions.pizza_order, (state)=>{
+            state.burgerBuns--;
+        }) // when call pizza_order it also reduce the burgerbuns count.
+    }
 
 })
 module.exports=burgerSlice.reducer;
