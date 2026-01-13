@@ -1,27 +1,28 @@
 
-import {createApi, fetchBaseQuery} from'@reduxjs/toolkit/query/react'
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
 const apiSlice = createApi({
-    baseQuery: fetchBaseQuery({baseUrl: "https://dummyjson.com"}),
-    endpoints: function(builder){
-        return{
-            getAllTodos:builder.query({
-                query:()=>{
+    baseQuery: fetchBaseQuery({ baseUrl: "https://dummyjson.com" }),
+    endpoints: function (builder) {
+        return {
+            getAllTodos: builder.query({
+                query: () => {
                     return "/todos"
                 },
-                transformResponse: function(data){
+                transformResponse: function (data) {
                     return data?.todos
                 }
             }),
 
             getTodo: builder.query({
-                query:(id)=>{
+                query: (id) => {
                     return `/todos/${id}`
                 }
             })
 
         }
     }
+
 })
 
 /**
@@ -36,5 +37,5 @@ const apiSlice = createApi({
  */
 
 
-export const {useGetAllTodosQuery , useLazyGetTodoQuery} = apiSlice;
+export const { useGetAllTodosQuery, useLazyGetTodoQuery } = apiSlice;
 export default apiSlice;
