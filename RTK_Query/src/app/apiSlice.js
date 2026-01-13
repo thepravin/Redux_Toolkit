@@ -43,6 +43,20 @@ const apiSlice = createApi({
     baseQuery: fetchBaseQuery({ baseUrl: "https://dummyjson.com" }),
 
     /**
+     * RTK Query: prepareHeaders
+     * - Function to customize request headers before they are sent
+     * - Can access the Redux state using getState() to retrieve authentication tokens
+     */
+    prepareHeaders: (headers, { getState }) => {
+        const token = getState().auth.token
+        if (token) {
+            headers.set('authorization', `Bearer ${token}`)
+        }
+        return headers
+    },
+
+
+    /**
      * RTK Query: tagTypes
      * - Defines cache tag categories for the API
      * - Used with providesTags & invalidatesTags for cache management

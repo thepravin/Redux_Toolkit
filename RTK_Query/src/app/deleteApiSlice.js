@@ -7,7 +7,19 @@ const deleteSlice = apiSlice.injectEndpoints({
                 queryFn: (id) => ({
                     method: "DELETE",
                     url: `todos/${id}`,
-                })
+                }),
+                onQueryStarted: async (arg, { dispatch, queryFulfilled }) => {
+                    const patchResult = dispatch(
+                        apiSlice.util.updateQueryData("getAllTodos", undefined, (todos) => {
+                            return todos.filter((todo) => todo.id !== arg)
+                        })
+                    )
+                    try {
+                        await queryFulfilled
+                    } catch {
+                        patchResult.undo()
+                    }
+                }
             })
         }
     }
@@ -15,4 +27,3 @@ const deleteSlice = apiSlice.injectEndpoints({
 
 
 export const { useDeleteTodoQuery } = deleteSlice
-
