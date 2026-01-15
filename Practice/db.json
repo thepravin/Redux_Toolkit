@@ -1,16 +1,6 @@
 {
   "todos": [
     {
-      "id": "1",
-      "title": "Learn RTK Query",
-      "completed": false
-    },
-    {
-      "id": "2",
-      "title": "Setup JSON Server",
-      "completed": true
-    },
-    {
       "id": "21",
       "title": "pravin",
       "completed": false
